@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+/* static: the trace colours are only referenced from JavaScript, so Tailwind would drop them. */
+@theme static {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, monospace;
+
+  /* The screen */
+  --color-glass: #061419;
+  --color-panel: #0c2027;
+  --color-line: #1b353e;
+  --color-edge: #3a5b66;
+  --color-ink: #eaf4f4;
+  --color-dim: #93adb4;
+
+  /* One trace per project. Never used for anything else. */
+  --color-ch1: #ffe14d;
+  --color-ch2: #3fd0ff;
+  --color-ch3: #ff74d4;
+  --color-ch4: #5df08c;
+
+  --color-fault: #ff5c4d;
+}
+
+@layer base {
+  html {
+    background: var(--color-glass);
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .section-heading {
+    font-size: 2.25rem;
+    line-height: 1.1;
+    font-weight: 700;
+    font-stretch: 125%;
+    letter-spacing: -0.02em;
+  }
+
+  /* Oscilloscope graticule: ruled lines, not a colour wash. */
+  .graticule {
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 5rem 5rem;
+    background-position: -1px -1px;
+  }
+
+  /* Connection light: solid when live, hollow while waiting, red when offline. */
+  .light {
+    width: 0.625rem;
+    height: 0.625rem;
+    flex-shrink: 0;
+    border: 2px solid var(--color-ink);
+  }
+  .light-live {
+    background: var(--color-ink);
+  }
+  .light-waiting {
+    animation: blink 1.2s steps(2, jump-none) infinite;
+  }
+  .light-offline {
+    border-color: var(--color-fault);
+    background: var(--color-fault);
+  }
+
+  .graph-link {
+    stroke-width: 1.5;
+    opacity: 0.6;
+    transition: opacity 150ms;
+  }
+  .graph-link.is-active {
+    stroke-width: 2.5;
+    stroke-dasharray: 10 5;
+    opacity: 1;
+    animation: trace 700ms linear infinite;
+  }
+  .graph-link.is-dimmed {
+    opacity: 0.12;
+  }
+
+  .graph-node {
+    transition: opacity 150ms;
+    outline: none;
+  }
+  .graph-node.is-dimmed {
+    opacity: 0.25;
+  }
+  .graph-node text {
+    font: 500 11px var(--font-mono);
+    font-stretch: 87.5%;
+    fill: var(--color-ink);
+    stroke: var(--color-glass);
+    stroke-width: 4px;
+    paint-order: stroke;
+    user-select: none;
+  }
+  .graph-node-project text {
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .graph-hit {
+    fill: transparent;
+  }
+  .graph-mark {
+    stroke: var(--color-glass);
+    stroke-width: 3px;
+  }
+  .graph-node-tech .graph-mark {
+    fill: var(--color-ink);
+  }
+  .graph-ring {
+    fill: none;
+  }
+  .graph-node.is-selected .graph-ring,
+  .graph-node:focus-visible .graph-ring {
+    stroke: var(--color-ink);
+    stroke-width: 2px;
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.2;
+  }
+}
+@keyframes trace {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

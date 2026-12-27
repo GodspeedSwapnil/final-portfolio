@@ -1,0 +1,81 @@
+{
+  "name": "Swapnil Mukherjee",
+  "role": "Backend Developer / Software Engineering",
+  "location": "Noida, Uttar Pradesh, India",
+  "education": [
+    {
+      "degree": "B.Tech in Computer Science",
+      "institution": "IILM University",
+      "location": "Greater Noida",
+      "start": "Aug 2025",
+      "end": "July 2029",
+      "expected": true
+    }
+  ],
+  "skills": [
+    { "category": "Languages", "items": ["Java", "Python", "C++", "SQL"] },
+    { "category": "Frameworks", "items": ["FastAPI", "REST APIs"] },
+    { "category": "Libraries", "items": ["React", "SQLAlchemy", "Pydantic"] },
+    { "category": "Databases", "items": ["MySQL", "PostgreSQL", "SQLite"] },
+    {
+      "category": "Dev Tools",
+      "items": ["Git", "GitHub", "VS Code", "Antigravity", "Alembic", "Uvicorn", "Vite"]
+    }
+  ],
+  "hackathons": [
+    {
+      "name": "Build with Bharat 5.0",
+      "date": "Nov 2026",
+      "venue": "Microsoft Gurugram",
+      "contributions": ["Backend development", "Application logic", "Component integration"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "nirmaan",
+      "name": "NIRMAAN",
+      "tagline": "Blockchain Forensic Engine",
+      "summary": "Multi-chain tracing engine supporting TRON (TRC-20), Ethereum (ERC-20), BNB Smart Chain (BEP-20), and Bitcoin (UTXO).",
+      "tech": ["Python", "FastAPI", "Blockchain APIs", "Git"],
+      "highlights": [
+        "Transaction tracing",
+        "Multi-chain crawling",
+        "Heuristic-based VASP resolver",
+        "Provider failover"
+      ]
+    },
+    {
+      "id": "student-erp",
+      "name": "Student Management ERP",
+      "tagline": null,
+      "summary": "Backend-driven student management system.",
+      "tech": ["Python", "FastAPI", "MySQL", "SQLAlchemy", "Alembic"],
+      "highlights": ["RESTful CRUD APIs", "Alembic schema migrations"]
+    },
+    {
+      "id": "tab-goblin",
+      "name": "Tab Goblin",
+      "tagline": "Gamified Chrome Extension",
+      "summary": "Manifest V3 Chrome extension with a pixel-art goblin companion whose mood changes based on open tab counts.",
+      "tech": ["JavaScript", "HTML5", "CSS3", "Chrome APIs"],
+      "highlights": [
+        "Background service workers",
+        "XP progression",
+        "Reward cooldowns",
+        "Chrome Storage API"
+      ]
+    },
+    {
+      "id": "finpath",
+      "name": "FinPath",
+      "tagline": null,
+      "summary": "Full-stack app for a simulated personal loan journey, with PDF document processing and a dynamic checklist workflow.",
+      "tech": ["React", "FastAPI", "Python", "JavaScript"],
+      "highlights": [
+        "PDF text extraction",
+        "Document validation: file size, page limits, selectable text",
+        "Dynamic checklist workflow"
+      ]
+    }
+  ]
+}
